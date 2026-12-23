@@ -144,16 +144,29 @@ h2 { font-size: 40px !important; margin: 0 0 30px !important; }
   height: 80px !important; margin: 0 !important; padding: 0 !important; }
 .button:hover, body > button:hover { background: #ffc814 !important; }
 </style>
-  <script>
+ <script>
 (function () {
   var error = new Audio("error.mp3");
+  var right = new Audio("correct.mp3");
+
   document.addEventListener("click", function (e) {
     if (e.target.textContent.trim() !== "-20") return;
     var box = e.target.closest(".box");
     var time = Number(box.querySelector(".time-box-active, .time-box-inactive").textContent);
-    if (time > 0 && time <= 20) return; // tisgebeurd plays instead
-    error.currentTime = 0;
-    error.play();
+    var running = document.querySelector(".time-box-active");
+    var otherRunning = running && !box.contains(running);
+
+    if (time > 0 && time <= 20) {
+      // This team drops to 0: stop the other clock, tisgebeurd.mp3 plays
+      if (otherRunning) {
+        running.closest(".box").querySelector(".button-row-startstop button").click();
+      }
+      return;
+    }
+
+    var sound = otherRunning ? right : error;
+    sound.currentTime = 0;
+    sound.play();
   }, true);
 })();
 </script>
