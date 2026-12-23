@@ -1,13 +1,61 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="shortcut icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no"/><meta name="theme-color" content="#000000"/><link rel="manifest" href="/manifest.json"/><title>De Slimste Mens</title><link href="/static/css/main.ba24285e.chunk.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div><script>!function(l){function e(e){for(var r,t,n=e[0],o=e[1],u=e[2],f=0,i=[];f<n.length;f++)t=n[f],p[t]&&i.push(p[t][0]),p[t]=0;for(r in o)Object.prototype.hasOwnProperty.call(o,r)&&(l[r]=o[r]);for(s&&s(e);i.length;)i.shift()();return c.push.apply(c,u||[]),a()}function a(){for(var e,r=0;r<c.length;r++){for(var t=c[r],n=!0,o=1;o<t.length;o++){var u=t[o];0!==p[u]&&(n=!1)}n&&(c.splice(r--,1),e=f(f.s=t[0]))}return e}var t={},p={2:0},c=[];function f(e){if(t[e])return t[e].exports;var r=t[e]={i:e,l:!1,exports:{}};return l[e].call(r.exports,r,r.exports,f),r.l=!0,r.exports}f.m=l,f.c=t,f.d=function(e,r,t){f.o(e,r)||Object.defineProperty(e,r,{enumerable:!0,get:t})},f.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},f.t=function(r,e){if(1&e&&(r=f(r)),8&e)return r;if(4&e&&"object"==typeof r&&r&&r.__esModule)return r;var t=Object.create(null);if(f.r(t),Object.defineProperty(t,"default",{enumerable:!0,value:r}),2&e&&"string"!=typeof r)for(var n in r)f.d(t,n,function(e){return r[e]}.bind(null,n));return t},f.n=function(e){var r=e&&e.__esModule?function(){return e.default}:function(){return e};return f.d(r,"a",r),r},f.o=function(e,r){return Object.prototype.hasOwnProperty.call(e,r)},f.p="/";var r=window.webpackJsonp=window.webpackJsonp||[],n=r.push.bind(r);r.push=e,r=r.slice();for(var o=0;o<r.length;o++)e(r[o]);var s=n;a()}([])</script><script src="/static/js/1.9d65a0d5.chunk.js"></script><script src="/static/js/main.df26d4a8.chunk.js"></script><script>
-  var sounds = {
-    "1": new Audio("tick.mp3"),
-    "2": new Audio("correct.mp3"),
-    "3": new Audio("end.mp3")
+(function () {
+  function sound(file) { return new Audio(file); }
+  var intro = sound("intro.mp3");
+  var tick = sound("tick.mp3");
+  var end = sound("end.mp3");
+  var correct = sound("correct.mp3");
+  var gameOver = sound("tisgebeurd.mp3");
+  tick.loop = true;
+
+  function play(s) { s.currentTime = 0; s.play(); }
+
+  // Intro button
+  var button = document.createElement("button");
+  button.textContent = "Intro";
+  button.style.cssText = "position:fixed;top:15px;right:15px;padding:15px 30px;" +
+    "background:#ea3323;color:white;border:0;font-size:20px;font-weight:bold;cursor:pointer";
+  button.onclick = function () {
+    if (intro.paused) play(intro); else intro.pause();
   };
-  document.addEventListener("keydown", function (e) {
-    var s = sounds[e.key];
-    if (!s || e.repeat) return;
-    if (s.paused) { s.currentTime = 0; s.play(); }
-    else { s.pause(); }
+  document.body.appendChild(button);
+
+  // +20 and +10
+  document.addEventListener("click", function (e) {
+    var text = e.target.textContent.trim();
+    if (text === "+20" || text === "+10") play(correct);
   });
+
+  // Start, stop and reaching 0
+  var previous = new WeakMap();
+  new MutationObserver(function () {
+    var ticking = false, stopped = false, zero = false;
+    document.querySelectorAll(".box").forEach(function (box) {
+      var clock = box.querySelector(".time-box-active, .time-box-inactive");
+      if (!clock) return;
+      var now = {
+        running: clock.classList.contains("time-box-active"),
+        time: Number(clock.textContent)
+      };
+      var before = previous.get(box);
+      if (before) {
+        if (before.time > 0 && now.time <= 0) zero = true;
+        if (before.running && !now.running && now.time > 0) stopped = true;
+      }
+      if (now.running && now.time > 0) ticking = true;
+      previous.set(box, now);
+    });
+
+    if (zero) {
+      intro.pause(); tick.pause(); end.pause(); correct.pause();
+      play(gameOver);
+    } else {
+      if (stopped) play(end);
+      if (ticking && tick.paused) tick.play();
+      if (!ticking) tick.pause();
+    }
+  }).observe(document.body, {
+    subtree: true, childList: true, characterData: true, attributes: true
+  });
+})();
 </script></body></html>
