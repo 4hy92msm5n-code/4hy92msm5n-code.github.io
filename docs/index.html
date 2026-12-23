@@ -58,4 +58,33 @@
     subtree: true, childList: true, characterData: true, attributes: true
   });
 })();
-</script></body></html>
+</script>
+script>
+(function () {
+  // Stop a timer as soon as it hits 0
+  new MutationObserver(function () {
+    document.querySelectorAll(".time-box-active").forEach(function (clock) {
+      if (Number(clock.textContent) <= 0) {
+        clock.closest(".box").querySelector(".button-row-startstop button").click();
+      }
+    });
+  }).observe(document.body, {
+    subtree: true, childList: true, characterData: true, attributes: true
+  });
+
+  // Starting one timer stops the others
+  document.addEventListener("click", function (e) {
+    if (e.target.textContent.trim() !== "Start") return;
+    var mine = e.target.closest(".box");
+    if (Number(mine.querySelector(".time-box-inactive").textContent) <= 0) return;
+    setTimeout(function () {
+      document.querySelectorAll(".box").forEach(function (box) {
+        if (box !== mine && box.querySelector(".time-box-active")) {
+          box.querySelector(".button-row-startstop button").click();
+        }
+      });
+    }, 0);
+  }, true);
+})();
+</script>
+</body></html>
