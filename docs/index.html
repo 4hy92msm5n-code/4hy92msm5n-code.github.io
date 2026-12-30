@@ -213,4 +213,22 @@ html.side, .side body, .side #root { height: 100%; }
 .side .box .button { height: 5vh !important; font-size: 2.6vh !important; }
 .side .box:has(.time-box-active) .button { height: 7.5vh !important; }
 </style>
+<script>
+window.addEventListener("message", function (e) {
+  if (window.parent === window || e.source !== window.parent) return;
+  var page = document.documentElement;
+  if (e.data === "full") page.classList.remove("side");
+  if (e.data === "side") page.classList.add("side");
+
+  var clock = document.querySelector(".time-box-active");
+  if (!clock) return;
+  var box = clock.closest(".box");
+  if (e.data === "add20") {
+    box.querySelectorAll(".button-row-seconds button")[0].click();
+  }
+  if (e.data === "stop") {
+    box.querySelector(".button-row-startstop button").click();
+  }
+});
+</script>
 </body></html>
