@@ -239,4 +239,10 @@ document.addEventListener("click", function (e) {
   }
 }, true);
 </script>
+<script>
+if (window.top !== window) document.documentElement.classList.add("embedded");
+</script>
+<style>
+html.embedded body > button { display: none !important; }
+</style>
 </body></html>
