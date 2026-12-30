@@ -231,4 +231,12 @@ window.addEventListener("message", function (e) {
   }
 });
 </script>
+<script>
+document.addEventListener("click", function (e) {
+  if (window.parent === window || e.target.textContent.trim() !== "+20") return;
+  if (e.target.closest(".box").querySelector(".time-box-active")) {
+    window.parent.postMessage("plus20", "*");
+  }
+}, true);
+</script>
 </body></html>
