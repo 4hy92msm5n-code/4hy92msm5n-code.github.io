@@ -170,4 +170,32 @@ h2 { font-size: 40px !important; margin: 0 0 30px !important; }
   }, true);
 })();
 </script>
+  script>
+if (window.top !== window) document.documentElement.classList.add("side");
+</script>
+<style>
+html.side, .side body, .side #root, .side #root > div { height: 100%; }
+.side body { overflow: hidden; }
+.side h1, .side h2 { display: none; }
+.side .container { flex-direction: column !important; gap: 1.5vh !important;
+  width: 100% !important; height: 100% !important; box-sizing: border-box;
+  padding: 80px 3vw 2vh !important; }
+.side .box { display: grid !important; grid-template-columns: 42% 1fr;
+  grid-template-rows: auto auto; align-content: center; gap: 1vh 2vw;
+  min-height: 0; padding: 1vh 2vw !important; flex: 1 1 0;
+  transition: flex-grow .4s; }
+.side .box .row:nth-child(1) { grid-area: 1 / 2; }
+.side .box .row:nth-child(2) { grid-area: 1 / 1 / span 2; align-self: center; }
+.side .box .row:nth-child(3) { grid-area: 2 / 2; }
+.side .box:has(.time-box-active) { flex-grow: 2.2; }
+.side .time-box-active, .side .time-box-inactive { transition: all .4s;
+  width: min(15vh, 34vw) !important; height: min(15vh, 34vw) !important;
+  font-size: min(8vh, 18vw) !important; }
+.side .time-box-active { width: min(30vh, 40vw) !important;
+  height: min(30vh, 40vw) !important; font-size: min(17vh, 22vw) !important; }
+.side .box input { width: 100%; font-size: 3vh; padding: .5vh; }
+.side .button-row-startstop, .side .button-row-seconds { margin: 0 0 .7vh !important; }
+.side .box .button { height: 5.5vh !important; font-size: 2.8vh !important; }
+.side .box:has(.time-box-active) .button { height: 9vh !important; }
+</style>
 </body></html>
