@@ -245,4 +245,35 @@ if (window.top !== window) document.documentElement.classList.add("embedded");
 <style>
 html.embedded body > button { display: none !important; }
 </style>
+<script>
+(function () {
+  var finalists = null, locked = false;
+  function boxes() { return Array.from(document.querySelectorAll(".box")).slice(0, 3); }
+  function time(box) { return Number(box.querySelector(".time-box-active, .time-box-inactive").textContent); }
+  window.addEventListener("message", function (e) {
+    if (window.parent === window || e.source !== window.parent) return;
+    var clock = document.querySelector(".time-box-active");
+    var running = clock && clock.closest(".box");
+    if (e.data === "final") {
+      if (!locked) finalists = boxes().sort(function (a, b) { return time(b) - time(a); }).slice(0, 2);
+      boxes().forEach(function (b) {
+        if (finalists.indexOf(b) < 0) b.style.setProperty("display", "none", "important");
+      });
+    }
+    if (e.data === "unfinal") boxes().forEach(function (b) { b.style.removeProperty("display"); });
+    if (!running) return;
+    if (String(e.data).indexOf("gain:") === 0) {
+      var left = Number(e.data.slice(5));
+      var b = running.querySelectorAll(".button-row-seconds button");
+      while (left >= 20) { b[0].click(); left -= 20; }
+      if (left === 10) b[2].click();
+    }
+    if (e.data === "minus20" && finalists) {
+      var other = finalists.filter(function (x) { return x !== running; })[0];
+      locked = true;
+      other.querySelectorAll(".button-row-seconds button")[1].click();
+    }
+  });
+})();
+</script>
 </body></html>
