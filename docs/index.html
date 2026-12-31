@@ -276,4 +276,27 @@ html.embedded body > button { display: none !important; }
   });
 })();
 </script>
+ <script>
+(function () {
+  if (window.parent === window) return;
+  function boxes() { return Array.from(document.querySelectorAll(".box")).slice(0, 3); }
+  setInterval(function () {
+    var teams = boxes().map(function (box) {
+      var clock = box.querySelector(".time-box-active, .time-box-inactive");
+      var input = box.querySelector("input");
+      var name = input ? input.value : box.querySelector(".row").textContent.trim();
+      return { name: name, time: clock.textContent, running: clock.classList.contains("time-box-active") };
+    });
+    window.parent.postMessage({ type: "state", teams: teams }, "*");
+  }, 300);
+  window.addEventListener("message", function (e) {
+    if (e.source !== window.parent || String(e.data).indexOf("press:") !== 0) return;
+    var part = e.data.split(":");
+    var box = boxes()[Number(part[1])];
+    Array.from(box.querySelectorAll("button")).forEach(function (b) {
+      if (b.textContent.trim() === part[2]) b.click();
+    });
+  });
+})();
+</script>
 </body></html>
