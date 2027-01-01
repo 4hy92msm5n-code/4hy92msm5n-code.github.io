@@ -366,4 +366,12 @@ html.embedded body > button { display: none !important; }
 </script>
 <style>html body #root h1, html body #root h2, html body #root h1::before, html body #root h1::after { font-style: normal !important; }
 html body #root h1, html body #root h2 { transform: none !important; }</style>
-</body></html>
+<script>
+if (window.parent !== window) document.documentElement.classList.add("clean");
+</script>
+<style>
+html.clean .box .row:nth-child(3) { display: none !important; }
+html.clean.side .box .row:nth-child(1) { grid-area: 1 / 2 / span 2 !important; align-self: center; }
+html.clean .box input { font-size: 4vh !important; }
+</style>
+  </body></html>
