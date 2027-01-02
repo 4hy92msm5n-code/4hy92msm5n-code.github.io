@@ -393,9 +393,11 @@ html.clean .box .row:nth-child(3) { display: none !important; }
 html.clean.side .box .row:nth-child(1) { grid-area: 1 / 2 / span 2 !important; align-self: center; }
 html.clean .box input { font-size: 4vh !important; }
 </style>
-    <style>
-html.clean:not(.side), html.clean:not(.side) body, html.clean:not(.side) #root { height: 100%; }
-html.clean:not(.side) #root > div { height: 100%; display: flex !important;
-  flex-direction: column; justify-content: center; }
+   <style>
+html.clean:not(.side), html.clean:not(.side) body { height: 100%; }
+html.clean:not(.side) .container {
+  position: fixed !important; left: 2vw; top: 50%;
+  transform: translateY(-50%);
+  margin: 0 !important; padding: 0 !important; }
 </style>
   </body></html>
