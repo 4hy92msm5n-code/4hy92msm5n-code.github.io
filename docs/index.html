@@ -400,4 +400,16 @@ html.clean:not(.side) .container {
   transform: translateY(-50%);
   margin: 0 !important; padding: 0 !important; }
 </style>
+    <script>
+window.addEventListener("message", function (e) {
+  if (e.source !== window.parent || String(e.data).indexOf("time:") !== 0) return;
+  var part = e.data.split(":"), value = Math.max(0, Math.round(Number(part[2])));
+  var box = document.querySelectorAll(".box")[Number(part[1])];
+  var key = Object.keys(box).filter(function (k) { return k.indexOf("__reactInternalInstance") === 0; })[0];
+  for (var node = box[key]; node; node = node.return) {
+    var c = node.stateNode;
+    if (c && c.setState && c.state && "time" in c.state) { c.setState({ time: value }); return; }
+  }
+});
+</script>
   </body></html>
